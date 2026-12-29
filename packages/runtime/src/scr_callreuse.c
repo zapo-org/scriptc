@@ -26,6 +26,15 @@ static size_t cr_nfns;
 static unsigned long long cr_n_find, cr_n_hit, cr_n_store, cr_n_flush, cr_n_door;
 static bool cr_stats_on;
 
+/* LAB ONLY: why each call kept nothing, counted by the kind of its first key value. */
+typedef struct { char *key; unsigned long long n; } CrRow;
+static CrRow cr_why[1024], cr_marks[1024];
+static size_t cr_nwhy, cr_nmarks;
+static const char *cr_first;
+static char cr_reason[256];
+static const ScrCrLabName *cr_names;
+static size_t cr_nnames;
+static int cr_more(const void *a, const void *b);
 /* LAB ONLY: cumulative counters, rewritten to $SCR_CR_LAB_OUT every 500th lookup (the app is killed, atexit does not run). */
 extern unsigned long long scr_cr_lab_dyncalls;
 static const char *cr_lab_path;
@@ -54,14 +63,6 @@ void scr_cr_set_table(const ScrCrFn *tab, size_t n) {
   if (cr_stats_on) atexit(cr_stats);
 }
 
-/* LAB ONLY: why each call kept nothing, counted by the kind of its first key value. */
-typedef struct { char *key; unsigned long long n; } CrRow;
-static CrRow cr_why[1024], cr_marks[1024];
-static size_t cr_nwhy, cr_nmarks;
-static const char *cr_first;
-static char cr_reason[256];
-static const ScrCrLabName *cr_names;
-static size_t cr_nnames;
 void scr_cr_lab_names(const ScrCrLabName *t, size_t n) {
   cr_names = t;
   cr_nnames = n;
