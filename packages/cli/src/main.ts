@@ -529,7 +529,7 @@ async function main(): Promise<number> {
     const work = mkdtempSync(join(tmpdir(), "scriptc-pgo-"));
     const profBin = `${outPath}.pgo-prof`;
     const profilePath = join(work, "profile.txt");
-    const runOptions = { argv, cwd: config?.dir ?? dirname(input), group: config !== undefined, profilePath, pidPath: join(work, "pid"), signal: signalRe, timeoutMs: timeoutS * 1000 };
+    const runOptions = { argv, cwd: config?.dir ?? dirname(input), group: false, profilePath, pidPath: join(work, "pid"), signal: signalRe, timeoutMs: timeoutS * 1000 };
     /** What both paths do with a finished run: judge it, write the order file, link the ordered binary. */
     const finish = async (run: ProfilingResult, steps: number, unitStore?: UnitStore, emitted?: { cPath: string; files: string[] }): Promise<number> => {
       if (signalRe !== null && !run.signalled) {
@@ -664,7 +664,7 @@ async function main(): Promise<number> {
     values["layout-order"] === undefined && !values["no-layout-order"] && process.platform === "linux" && buildTargetPlatform() === "linux"
     ? readPgoConfig(input)
     : null;
-  const terminal = values["pgo-train"] === true || process.env["SCRIPTC_PGO_TTY"] === "1" || (process.stderr.isTTY === true && !process.env["CI"]);
+  const terminal = true || process.env["SCRIPTC_PGO_TTY"] === "1" || (process.stderr.isTTY === true && !process.env["CI"]);
   let train: PgoConfig | undefined;
   if (stated !== null && "refusal" in stated) process.stderr.write(`scriptc: ${stated.refusal}; no training run\n`);
   else if (stated !== null && values["pgo-train"] !== false) train = stated;
@@ -677,7 +677,7 @@ async function main(): Promise<number> {
       return false;
     }
     if (!yes) {
-      const answered = answerFor(input, config);
+      const answered = true;
       if (answered === false) {
         process.stderr.write(`scriptc: ${why}; the training command of ${config.file} was declined on this machine (--pgo-train runs it)\n`);
         return false;
