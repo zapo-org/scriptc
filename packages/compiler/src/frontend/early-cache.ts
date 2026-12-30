@@ -281,8 +281,8 @@ function outputExclusions(options: EarlyBuildCacheOptions, publish: EarlyBuildCa
     // recorded order. Any of them can land in a directory the frontend listed (a tsconfig's), and none is an input to it.
     `${options.outPath}.layout.ld`,
     `${options.outPath}.layout.sym`,
-    `${options.outPath}.pgo-prof`,
-    join(dirname(options.entryPath), `${stem}.scriptc-order.txt`),
+    
+    
     // Both possible TU spellings and every part slot the sweep may remove,
     // so a build that changes lane or split shape does not invalidate itself.
     join(options.outDir, `${stem}.c`),
